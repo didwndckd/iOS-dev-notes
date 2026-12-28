@@ -47,7 +47,11 @@
     - [Carthage](Xcode/DependencyManager/Carthage.md)
   - [모듈 링크 방식별 구성 실험](Xcode/ModuleCompositionExperiment/README.md) — 모듈을 Static/Dynamic Library·Framework로 구성 시 빌드 산출물 비교
 
-- Instruments
+- [Instruments 학습 로드맵](Instruments/README.md)
   - [Instruments 도구와 템플릿 가이드](Instruments/1-InstrumentsTools.md)
   - [Instruments 시작하기 — Time Profiler와 Signpost](Instruments/2-GettingStartedWithInstruments.md)
   - [Hang 분석 시작하기](Instruments/3-GettingStartedWithHangAnalysis.md)
+  - [Hang 식별하기](Instruments/4-IdentifyingAHang.md)
+  - [메인 스레드 활동 분석](Instruments/5-AnalyzingMainThreadActivity.md)
+  - [실행 빈도 이해하기](Instruments/6-DeterminingExecutionFrequency.md)
+  - [메인 스레드 작업량 줄이기](Instruments/7-ReducingMainThreadWorkByDoingLess.md)
