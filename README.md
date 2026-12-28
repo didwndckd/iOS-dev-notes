@@ -55,3 +55,4 @@
   - [메인 스레드 활동 분석](Instruments/5-AnalyzingMainThreadActivity.md)
   - [실행 빈도 이해하기](Instruments/6-DeterminingExecutionFrequency.md)
   - [메인 스레드 작업량 줄이기](Instruments/7-ReducingMainThreadWorkByDoingLess.md)
+  - [작업을 비동기로 실행하기](Instruments/8-ExecutingWorkAsynchronously.md)

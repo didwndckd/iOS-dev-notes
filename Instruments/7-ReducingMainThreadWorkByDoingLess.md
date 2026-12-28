@@ -134,8 +134,8 @@ ScrollView(.horizontal) {
 
 로컬에서는 이미 `LazyHStack`이 적용되어 있으므로 현재 상태를 HStack 기준 측정으로 기록하지 않도록 주의한다. 이 문서의 전후 비교 수치는 모두 Apple 원문에서 가져온 것이다.
 
-다음 [Executing work asynchronously](https://developer.apple.com/tutorials/instruments/executing-work-asynchronously)에서는 남은 개별 썸네일 계산을 조사하고 비동기 실행을 적용한다. 지연 생성만으로 해결하지 못한 Hang과 Hitch의 원인을 계속 분석하는 단계다.
+다음 [작업을 비동기로 실행하기](8-ExecutingWorkAsynchronously.md)에서는 남은 개별 썸네일 계산을 조사하고 비동기 실행을 적용한다. 지연 생성만으로 해결하지 못한 Hang과 Hitch의 원인을 계속 분석하는 단계다.
 
 이미지 출처: [Apple — Reducing main thread work by doing less](https://developer.apple.com/tutorials/instruments/reducing-main-thread-work-by-doing-less). 원문 라이트 모드 2배율 이미지 3개를 로컬에 저장하고 표시 너비를 600px로 제한했다. 이미지 저작권은 Apple에 있다.
 
-[이전: 실행 빈도 이해하기](6-DeterminingExecutionFrequency.md) · [Instruments 로드맵으로 돌아가기](README.md)
+[이전: 실행 빈도 이해하기](6-DeterminingExecutionFrequency.md) · [다음: 작업을 비동기로 실행하기](8-ExecutingWorkAsynchronously.md) · [Instruments 로드맵으로 돌아가기](README.md)

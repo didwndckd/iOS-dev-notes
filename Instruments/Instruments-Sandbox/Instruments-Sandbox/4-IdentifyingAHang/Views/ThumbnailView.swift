@@ -3,19 +3,30 @@ import SwiftUI
 struct ThumbnailView: View {
     @Environment(\.displayScale) private var displayScale: CGFloat
     let imageFile: ImageFile
+    @State private var loadedThumbnail: Image?
     
     var body: some View {
-        imageView
-            .resizable()
-            .aspectRatio(contentMode: .fit)
-            .frame(maxHeight: ImageFile.maxThumbnailHeight)
+        content
+            .task(id: displayScale) {
+                guard let thumbnail = imageFile.makeThumbnail(displayScale: displayScale) else {
+                    loadedThumbnail = Image(systemName: "x.square")
+                    return
+                }
+                loadedThumbnail = Image(uiImage: thumbnail)
+            }
     }
     
     @MainActor
-    var imageView: Image {
-        guard let thumbnail = imageFile.makeThumbnail(displayScale: displayScale) else {
-            return Image(systemName: "x.square")
+    @ViewBuilder
+    var content: some View {
+        if let loadedThumbnail {
+            loadedThumbnail
+                .resizable()
+                .aspectRatio(contentMode: .fit)
+                .frame(maxHeight: ImageFile.maxThumbnailHeight)
+        } else {
+            ProgressView()
+                .frame(width: ImageFile.maxThumbnailHeight, height: ImageFile.maxThumbnailHeight)
         }
-        return Image(uiImage: thumbnail)
     }
 }
