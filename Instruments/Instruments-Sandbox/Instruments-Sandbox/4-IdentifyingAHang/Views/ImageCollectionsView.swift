@@ -10,7 +10,7 @@ struct ImageCollectionsView: View {
                 Section(groupName) {
                     let images = images.groupedImages[groupName]!
                     ScrollView(.horizontal) {
-                        HStack {
+                        LazyHStack { // HStack { // 이슈가 있어 수정한 부분
                             ForEach(images) { imageFile in
                                 ThumbnailView(imageFile: imageFile)
                             }

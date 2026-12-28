@@ -121,14 +121,16 @@ UI를 직접 변경하는 작업은 메인 스레드에서 수행해야 하지�
 
 | 도구 | 조사 대상 |
 | --- | --- |
-| SwiftUI View Body | SwiftUI 뷰의 개별 `body` 실행 |
+| SwiftUI instrument (Xcode 26 이후, 기존 View Body는 Legacy/deprecated) | SwiftUI 뷰의 업데이트 횟수·시간과 원인 분석 |
 | HTTP Traffic | 개별 HTTP 작업 |
 | Swift Tasks | Swift 동시성 Task 활동 |
 | Signpost / Points of Interest | 직접 지정한 작업의 이벤트와 시간 구간 |
 
 직접 계측할 때는 `pointsOfInterest` 카테고리의 signpost로 이벤트를 남겨 실행 수를 세거나 작업 구간을 기록할 수 있다. Signpost 입문은 기존 [Time Profiler와 Signpost 노트](2-GettingStartedWithInstruments.md)와 원문이 안내하는 [WWDC19 — Getting Started with Instruments](https://developer.apple.com/videos/play/wwdc2019/411/?time=1248)를 참고한다.
 
-다음 튜토리얼에서는 **SwiftUI View Body instrument**로 `ThumbnailView.body` 실행을 추적한다. 이 문서 자체에서는 횟수를 새로 기록하거나 최적화 결과를 검증하지 않는다.
+**버전 주의:** View Body는 Xcode 26부터 Legacy/deprecated다. 대체 도구인 **SwiftUI instrument**의 사용법은 [다음 문서](7-ReducingMainThreadWorkByDoingLess.md#버전-주의-view-body-legacy)를 참고한다.
+
+원문 기준 다음 튜토리얼에서는 **SwiftUI View Body instrument**로 `ThumbnailView.body` 실행을 추적한다. 이 문서 자체에서는 횟수를 새로 기록하거나 최적화 결과를 검증하지 않는다.
 
 출처: [Use specialized instruments](https://developer.apple.com/tutorials/instruments/determining-execution-frequency#Use-specialized-instruments).
 
@@ -147,8 +149,8 @@ UI를 직접 변경하는 작업은 메인 스레드에서 수행해야 하지�
 
 ## 다음 단계
 
-[Reducing main thread work by doing less](https://developer.apple.com/tutorials/instruments/reducing-main-thread-work-by-doing-less)에서 View Body 실행 횟수를 측정하고, 필요한 뷰만 구성하는 지연 평가(lazy evaluation)를 적용한다.
+[메인 스레드 작업량 줄이기](7-ReducingMainThreadWorkByDoingLess.md)에서 View Body 실행 횟수를 측정하고, 필요한 뷰만 구성하는 지연 평가(lazy evaluation)를 적용한다.
 
 이미지 출처: [Apple — Determining execution frequency](https://developer.apple.com/tutorials/instruments/determining-execution-frequency). 원문 라이트 모드 2배율 도표 4개를 로컬에 저장하고 표시 너비를 600px로 제한했다. 이미지 저작권은 Apple에 있다.
 
-[이전: 메인 스레드 활동 분석](5-AnalyzingMainThreadActivity.md) · [Instruments 로드맵으로 돌아가기](README.md)
+[이전: 메인 스레드 활동 분석](5-AnalyzingMainThreadActivity.md) · [다음: 메인 스레드 작업량 줄이기](7-ReducingMainThreadWorkByDoingLess.md) · [Instruments 로드맵으로 돌아가기](README.md)
