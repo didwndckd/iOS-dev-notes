@@ -24,8 +24,8 @@
 | [ ] | 4 | [실행 빈도 이해](6-DeterminingExecutionFrequency.md) | 한 번의 실행 비용과 반복 실행 비용의 차이, Time Profiler 샘플만으로 실행 횟수를 알 수 없는 이유 | • [Determining execution frequency](https://developer.apple.com/tutorials/instruments/determining-execution-frequency) |
 | [ ] | 5 | [메인 스레드 작업량 줄이기](7-ReducingMainThreadWorkByDoingLess.md) | View Body 실행 횟수 측정, LazyHStack 적용, 줄어든 Hang과 스크롤 중 발생하는 Hitch 확인 | • [Reducing main thread work by doing less](https://developer.apple.com/tutorials/instruments/reducing-main-thread-work-by-doing-less) |
 | [ ] | 6 | [작업을 비동기로 실행하기](8-ExecutingWorkAsynchronously.md) | 썸네일 계산을 비동기로 변경한 결과, 화면 전환 이후에도 남는 메인 스레드 작업과 Hang | • [Executing work asynchronously](https://developer.apple.com/tutorials/instruments/executing-work-asynchronously) |
-| [ ] | 7 | 동기·비동기 Hang 이해 | 사용자 입력과 직접 연결된 멈춤과 뒤늦게 발생하는 멈춤, Hangs가 표시하는 잠재적 응답 지연 | • [Understanding synchronous and asynchronous hangs](https://developer.apple.com/tutorials/instruments/understanding-synchronous-and-asynchronous-hangs) |
-| [ ] | 8 | 백그라운드 실행 확인 | Swift Tasks로 실제 실행 위치 추적, MainActor와 메인 스레드의 관계, 무거운 작업을 옮긴 뒤 재측정 | • [Ensuring work executes on a background thread](https://developer.apple.com/tutorials/instruments/ensuring-work-executes-in-a-background-thread) |
+| [ ] | 7 | [동기·비동기 Hang 이해](9-UnderstandingSynchronousAndAsynchronousHangs.md) | 사용자 입력과 직접 연결된 멈춤과 뒤늦게 발생하는 멈춤, Hangs가 표시하는 잠재적 응답 지연 | • [Understanding synchronous and asynchronous hangs](https://developer.apple.com/tutorials/instruments/understanding-synchronous-and-asynchronous-hangs) |
+| [ ] | 8 | [백그라운드 실행 확인](10-EnsuringWorkExecutesInABackgroundThread.md) | Swift Tasks로 실제 실행 위치 추적, MainActor와 메인 스레드의 관계, 무거운 작업을 옮긴 뒤 재측정 | • [Ensuring work executes on a background thread](https://developer.apple.com/tutorials/instruments/ensuring-work-executes-in-a-background-thread) |
 
 8번은 7번 문서의 **Next** 링크로 이어지는 튜토리얼이다. 비동기로 예약하는 것과 메인 스레드 밖에서 실행하는 것의 차이를 확인하는 단계까지 포함한다.
 

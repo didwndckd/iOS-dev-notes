@@ -8,7 +8,7 @@ struct ThumbnailView: View {
     var body: some View {
         content
             .task(id: displayScale) {
-                guard let thumbnail = imageFile.makeThumbnail(displayScale: displayScale) else {
+                guard let thumbnail = await imageFile.makeThumbnail(displayScale: displayScale) else {
                     loadedThumbnail = Image(systemName: "x.square")
                     return
                 }

@@ -19,7 +19,13 @@ struct ImageFile: Identifiable {
         UIImage(contentsOfFile: fileURL.path)
     }
     
-    func makeThumbnail(displayScale: CGFloat) -> UIImage? {
+    @concurrent
+    func makeThumbnail(displayScale: CGFloat) async -> UIImage? {
+        /*
+         튜토리얼에서는 nonisolated(튜토리얼 기준 아무 표시 안했을 때) func 함수는 Swift Concurrency의 Current Thread Pool에서 실행한다고 하지만 실제로는 메인에서 실행됨 이 부분 체크
+         Xcode 설정에 따라 달랐던것 같음 이부분 문서에 명시 해야함.
+         실제로는 이 함수에 @concurrent를 붙여야함.
+         */
         guard let image else { return nil }
         let thumbnailSize = thumbnailSize(for: image.size, displayScale: displayScale)
         return image.preparingThumbnail(of: thumbnailSize)

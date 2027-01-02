@@ -124,8 +124,8 @@ Hang 범위와 **Main Thread**를 선택하고 Heaviest Stack Trace를 다시 �
 
 ## 다음 단계
 
-[Understanding synchronous and asynchronous hangs](https://developer.apple.com/tutorials/instruments/understanding-synchronous-and-asynchronous-hangs)에서 두 Hang의 차이를 정리한 뒤, 실제 백그라운드 실행을 확인하는 단계로 이어진다. 이번 변경은 Hang의 최종 해결이 아니다.
+[동기·비동기 Hang 이해하기](9-UnderstandingSynchronousAndAsynchronousHangs.md)에서 두 Hang의 차이를 정리한 뒤, 실제 백그라운드 실행을 확인하는 단계로 이어진다. 이번 변경은 Hang의 최종 해결이 아니다.
 
 이미지: Apple 원문 라이트 모드 2배율 화면 2개(저작권 Apple), 로컬 Instruments 실행 화면 1개.
 
-[이전: 메인 스레드 작업량 줄이기](7-ReducingMainThreadWorkByDoingLess.md) · [Instruments 로드맵](README.md)
+[이전: 메인 스레드 작업량 줄이기](7-ReducingMainThreadWorkByDoingLess.md) · [다음: 동기·비동기 Hang 이해하기](9-UnderstandingSynchronousAndAsynchronousHangs.md) · [Instruments 로드맵](README.md)
