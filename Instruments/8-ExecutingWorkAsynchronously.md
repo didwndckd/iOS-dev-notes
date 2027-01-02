@@ -2,7 +2,7 @@
 
 - 원문: Apple, [Executing work asynchronously](https://developer.apple.com/tutorials/instruments/executing-work-asynchronously)
 - 열람일: 2026-12-29. 개인 저자·발행일·갱신일은 표시되지 않는다.
-- 원문 환경: Xcode 16·iOS 18. 아래 수치는 Apple의 측정 결과이며 로컬 재측정값이 아니다.
+- 원문 환경: Xcode 16·iOS 18. 원문 측정 수치와 로컬 실행 결과는 아래에서 구분한다.
 - 실습 코드: [ThumbnailView.swift](Instruments-Sandbox/Instruments-Sandbox/4-IdentifyingAHang/Views/ThumbnailView.swift)
 
 ## 핵심
@@ -89,7 +89,24 @@ content
 
 ### 로컬 실행 결과
 
-ProgressView가 회전하지 않았고, 변경 전과 체감상 비슷했다. `.task` 안의 동기 계산이 메인 스레드를 점유했을 가능성이 있으며, 정확한 원인은 Instruments로 확인해야 한다.
+ProgressView가 회전하지 않았고, 변경 전과 체감상 비슷했다. Instruments로 확인한 결과, **`.task` 안의 썸네일 계산이 실제로 메인 스레드를 점유하고 있었다.**
+
+<img src="Assets/8-ExecutingWorkAsynchronously/3-local-main-thread-hang.png" alt="로컬 Instruments 측정에서 Hang 구간의 메인 스레드와 썸네일 생성 호출 스택을 확인한 화면" width="1000" />
+
+선택한 Hang 구간의 Call Tree에서 **Main Thread의 Weight는 약 1.22초(전체 샘플의 99.3%)**다. 같은 구간에서 메인 스레드의 CPU 사용이 지속되고, Heaviest Stack Trace에는 다음 호출 경로가 나타난다.
+
+```text
+completeTaskWithClosure
+  → closure #1 in ThumbnailView.body.getter
+    → ImageFile.makeThumbnail(displayScale:)
+      → -[UIImage imageByPreparingThumbnailOfSize:]
+        → CGImageSourceCreateThumbnailAtIndexEx
+          → 이미지 디코딩·그리기
+```
+
+`makeThumbnail`이 포함된 호출 경로의 Weight는 약 **1.13초**이며, 그 아래 ImageIO·CoreGraphics의 이미지 처리 경로에도 약 **1.11~1.12초**가 잡힌다. 이 값들은 같은 호출 스택에 포함된 누적 비용이므로 서로 더하지 않는다. 또한 Weight는 샘플링 기반 비용이며 단일 호출의 정확한 실행 시간을 뜻하지 않는다.
+
+즉, 계산이 Swift concurrency Task에서 시작되었어도 무거운 동기 이미지 처리는 메인 스레드에서 실행되고 있다. 이 작업이 UI 처리를 지연시키는 Hang으로 이어졌으며, `.task`로 옮기는 것만으로는 메인 스레드 점유가 해소되지 않았음을 로컬 측정에서도 확인했다.
 
 ## 4. 호출 스택으로 실행 위치 확인하기
 
@@ -109,6 +126,6 @@ Hang 범위와 **Main Thread**를 선택하고 Heaviest Stack Trace를 다시 �
 
 [Understanding synchronous and asynchronous hangs](https://developer.apple.com/tutorials/instruments/understanding-synchronous-and-asynchronous-hangs)에서 두 Hang의 차이를 정리한 뒤, 실제 백그라운드 실행을 확인하는 단계로 이어진다. 이번 변경은 Hang의 최종 해결이 아니다.
 
-이미지: Apple 원문 라이트 모드 2배율 화면 2개. 저작권은 Apple에 있다.
+이미지: Apple 원문 라이트 모드 2배율 화면 2개(저작권 Apple), 로컬 Instruments 실행 화면 1개.
 
 [이전: 메인 스레드 작업량 줄이기](7-ReducingMainThreadWorkByDoingLess.md) · [Instruments 로드맵](README.md)
